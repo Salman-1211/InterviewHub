@@ -27,3 +27,8 @@ logging:
   level:
     org.hibernate.SQL: DEBUG
     org.springframework.security: INFO
+
+jwt:
+  secret: 5f1f4efb3f1b91fcb7d0cbde79d00d2bb2f8d8c98a95dc4f25dd4fb7ef8427b2
+  access-token-expiration: 900000
+  refresh-token-expiration: 604800000

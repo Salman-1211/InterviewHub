@@ -4,3 +4,7 @@ spring:
 
   profiles:
     active: local
+jwt:
+  secret: 7f7d6a4f8e234d8d8cb8e3b7a13f9c7c8b62b4c4f4b56c3b8a8f1e3d5b6c7a8d
+  access-token-expiration: 900000
+  refresh-token-expiration: 604800000

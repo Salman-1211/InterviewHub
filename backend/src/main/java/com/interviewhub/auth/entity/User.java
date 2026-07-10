@@ -5,7 +5,6 @@ import com.interviewhub.common.enums.AuthProvider;
 import jakarta.persistence.*;
 import lombok.*;
 
-import javax.management.relation.Role;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
