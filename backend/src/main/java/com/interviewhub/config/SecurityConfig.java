@@ -36,12 +36,13 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
 
-                .requestMatchers(
-                        "/api/v1/auth/login",
-                        "/api/v1/auth/register",
-                        "/swagger-ui/**",
-                        "/v3/api-docs/**")
-                .permitAll()
+                        .requestMatchers(
+                                "/api/v1/auth/login",
+                                "/api/v1/auth/register",
+                                "/api/v1/questions/**",
+                                "/swagger-ui/**",
+                                "/v3/api-docs/**")
+                        .permitAll()
 
                 .anyRequest()
                 .authenticated()

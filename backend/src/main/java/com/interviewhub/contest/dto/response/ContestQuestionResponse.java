@@ -1,0 +1,19 @@
+package com.interviewhub.contest.dto.response;
+
+import lombok.Builder;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.util.UUID;
+
+@Getter
+@Setter
+@Builder
+public class ContestQuestionResponse {
+
+    private UUID questionId;
+
+    private String title;
+
+    private String difficulty;
+}

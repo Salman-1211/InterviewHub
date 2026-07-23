@@ -7,10 +7,8 @@ spring:
 
   jpa:
     open-in-view: false
-
     hibernate:
       ddl-auto: validate
-
     properties:
       hibernate:
         format_sql: true
@@ -20,6 +18,18 @@ spring:
     enabled: true
     locations: classpath:db/migration
 
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: mulanisalman321@gmail.com
+    password: Salman@123
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
 server:
   port: 8080
 
@@ -27,8 +37,15 @@ logging:
   level:
     org.hibernate.SQL: DEBUG
     org.springframework.security: INFO
+    org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping: TRACE
 
 jwt:
   secret: 5f1f4efb3f1b91fcb7d0cbde79d00d2bb2f8d8c98a95dc4f25dd4fb7ef8427b2
   access-token-expiration: 900000
   refresh-token-expiration: 604800000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: mappings

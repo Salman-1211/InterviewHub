@@ -62,4 +62,12 @@ public class UserPrincipal implements UserDetails {
     public UUID getUserId() {
         return user.getId();
     }
+
+    public UUID getId() {
+        return user.getId();
+    }
+
+    public User getUser() {
+        return user;
+    }
 }

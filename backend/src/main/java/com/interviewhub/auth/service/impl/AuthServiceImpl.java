@@ -55,8 +55,6 @@ public class AuthServiceImpl implements AuthService {
 
     private final AuthenticationManager authenticationManager;
 
-    private final UserMapper userMapper;
-
     private final RefreshTokenService refreshTokenService;
 
     @Override

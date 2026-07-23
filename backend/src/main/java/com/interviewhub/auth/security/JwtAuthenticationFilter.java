@@ -13,7 +13,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
-
+import io.jsonwebtoken.ExpiredJwtException;
 import java.io.IOException;
 
 @Component
@@ -37,33 +37,77 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             return;
         }
 
+//        String jwt = authHeader.substring(7);
+//
+//        String username = jwtService.extractUsername(jwt);
+//
+//        if (username != null &&
+//                SecurityContextHolder.getContext().getAuthentication() == null) {
+//            UserPrincipal userPrincipal =
+//                    (UserPrincipal) userDetailsService
+//                            .loadUserByUsername(username);
+//
+//            if(jwtService.isTokenValid(jwt,userPrincipal)){
+//
+//                UsernamePasswordAuthenticationToken authentication =
+//                        new UsernamePasswordAuthenticationToken(
+//                                userPrincipal,
+//                                null,
+//                                userPrincipal.getAuthorities());
+//
+//                authentication.setDetails(
+//                        new WebAuthenticationDetailsSource()
+//                                .buildDetails(request));
+//
+//                SecurityContextHolder
+//                        .getContext()
+//                        .setAuthentication(authentication);
+//
+//            }
+//        }
+//
+//        filterChain.doFilter(request, response);
+
         String jwt = authHeader.substring(7);
 
-        String username = jwtService.extractUsername(jwt);
+        try {
 
-        if (username != null &&
-                SecurityContextHolder.getContext().getAuthentication() == null) {
-            UserPrincipal userPrincipal =
-                    (UserPrincipal) userDetailsService
-                            .loadUserByUsername(username);
+            String username = jwtService.extractUsername(jwt);
 
-            if(jwtService.isTokenValid(jwt,userPrincipal)){
+            if (username != null &&
+                    SecurityContextHolder.getContext().getAuthentication() == null) {
 
-                UsernamePasswordAuthenticationToken authentication =
-                        new UsernamePasswordAuthenticationToken(
-                                userPrincipal,
-                                null,
-                                userPrincipal.getAuthorities());
+                UserPrincipal userPrincipal =
+                        (UserPrincipal) userDetailsService
+                                .loadUserByUsername(username);
 
-                authentication.setDetails(
-                        new WebAuthenticationDetailsSource()
-                                .buildDetails(request));
+                if (jwtService.isTokenValid(jwt, userPrincipal)) {
 
-                SecurityContextHolder
-                        .getContext()
-                        .setAuthentication(authentication);
+                    UsernamePasswordAuthenticationToken authentication =
+                            new UsernamePasswordAuthenticationToken(
+                                    userPrincipal,
+                                    null,
+                                    userPrincipal.getAuthorities());
 
+                    authentication.setDetails(
+                            new WebAuthenticationDetailsSource()
+                                    .buildDetails(request));
+
+                    SecurityContextHolder.getContext()
+                            .setAuthentication(authentication);
+                }
             }
+
+        } catch (io.jsonwebtoken.ExpiredJwtException ex) {
+
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.setContentType("application/json");
+            response.getWriter().write("""
+        {
+          "message":"Access token expired"
+        }
+        """);
+            return;
         }
 
         filterChain.doFilter(request, response);

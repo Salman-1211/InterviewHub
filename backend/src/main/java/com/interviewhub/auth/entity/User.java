@@ -65,4 +65,5 @@ public class User extends BaseEntity {
     )
     @Builder.Default
     private Set<Role> roles=new HashSet<>();
+
 }
